@@ -1,0 +1,6 @@
+
+3000
+Hourly Overtime Rate ($)
+
+
+this E-Slips Payroll Ledger is generating for particular user. the same  E-Slips Payroll Ledger for particular  user shoul  be present in the admin portal in  payroll ledger menu of admin . and change (payroll ledger) name as user ledger and show each and every generate slip of a user in table in this menu only rember the slip should be downloadable in pdf form with advance and professsional type of slip slip do it well

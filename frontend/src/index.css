@@ -1,0 +1,694 @@
+/* ==========================================================================
+   LIQUIDMORPHISM CSS DESIGN SYSTEM - CORE VARIABLES & TOKENS
+   ========================================================================== */
+
+:root {
+  /* Dynamic harmonious colors */
+  --primary-glow: linear-gradient(135deg, #ff007f 0%, #7f00ff 100%);
+  --secondary-glow: linear-gradient(135deg, #00f0ff 0%, #0072ff 100%);
+  --accent-glow: linear-gradient(135deg, #ffb700 0%, #ff5e00 100%);
+  
+  --bg-deep: #050716;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  /* Liquid glass values */
+  --glass-bg: rgba(13, 17, 39, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(24px);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  
+  /* Liquid neon gradients */
+  --neon-magenta: #ff007f;
+  --neon-purple: #7f00ff;
+  --neon-cyan: #00f0ff;
+  --neon-green: #00ffaa;
+  --neon-red: #ff3366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 0, 127, 0.2) transparent;
+}
+
+/* Custom glowing scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-magenta), var(--neon-purple));
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   DYNAMIC BACKGROUND ANIMATION (FLOATING BLOB GRAPHICS)
+   ========================================================================== */
+
+.blob-background-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  pointer-events: none;
+}
+
+.liquid-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  animation: float-blob 25s infinite alternate ease-in-out;
+}
+
+.blob-pink {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 0, 127, 0.6) 0%, rgba(255, 0, 127, 0) 70%);
+  top: -10%;
+  left: -10%;
+  animation-duration: 20s;
+}
+
+.blob-purple {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(127, 0, 255, 0.5) 0%, rgba(127, 0, 255, 0) 70%);
+  bottom: -15%;
+  right: -10%;
+  animation-duration: 28s;
+  animation-delay: 2s;
+}
+
+.blob-cyan {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.55) 0%, rgba(0, 240, 255, 0) 70%);
+  top: 40%;
+  left: 35%;
+  animation-duration: 22s;
+  animation-delay: 4s;
+}
+
+.blob-orange {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 94, 0, 0.35) 0%, rgba(255, 94, 0, 0) 70%);
+  top: 15%;
+  right: 20%;
+  animation-duration: 18s;
+  animation-delay: 1s;
+}
+
+@keyframes float-blob {
+  0% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(50px, -70px) scale(1.15) rotate(120deg);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+  66% {
+    transform: translate(-40px, 50px) scale(0.9) rotate(240deg);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1) rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   LIQUID GLASS STRUCTURES & CONTAINER CLASSES
+   ========================================================================== */
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s ease;
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+/* Morphing Liquid Card */
+.liquid-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+  animation: morph-card 15s infinite ease-in-out alternate;
+}
+
+@keyframes morph-card {
+  0% {
+    border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+  }
+  34% {
+    border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+  }
+  67% {
+    border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+  }
+  100% {
+    border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+  }
+}
+
+/* ==========================================================================
+   FORM INTERFACES (INPUTS & FIELDS)
+   ========================================================================== */
+
+.liquid-input-wrapper {
+  position: relative;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.liquid-input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.liquid-input:focus {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 2px rgba(255, 0, 127, 0.4), 0 8px 24px rgba(255, 0, 127, 0.2);
+}
+
+/* Form Input Label */
+.liquid-input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.3s;
+}
+
+.liquid-input:focus ~ .input-icon {
+  color: var(--neon-magenta);
+}
+
+/* Glass Select dropdowns */
+.liquid-select {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: rgba(13, 17, 39, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: all 0.3s;
+}
+.liquid-select:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+/* ==========================================================================
+   BUTTONS & ACTIONS
+   ========================================================================== */
+
+.liquid-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--primary-glow);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(255, 0, 127, 0.3);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+  animation: morph-btn 8s infinite alternate ease-in-out;
+}
+
+.liquid-button-secondary {
+  background: var(--secondary-glow);
+  box-shadow: 0 8px 24px rgba(0, 240, 255, 0.2);
+  animation-delay: 2s;
+}
+
+.liquid-button-danger {
+  background: linear-gradient(135deg, #ff3366 0%, #aa0033 100%);
+  box-shadow: 0 8px 24px rgba(255, 51, 102, 0.25);
+  animation-name: none;
+  border-radius: 30px;
+}
+
+.liquid-button-accent {
+  background: var(--accent-glow);
+  box-shadow: 0 8px 24px rgba(255, 94, 0, 0.25);
+}
+
+@keyframes morph-btn {
+  0% {
+    border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+  }
+  50% {
+    border-radius: 40% 60% 30% 70% / 40% 60% 40% 60%;
+  }
+  100% {
+    border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+  }
+}
+
+.liquid-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1;
+}
+
+.liquid-button:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 15px 30px rgba(255, 0, 127, 0.5);
+}
+
+.liquid-button-secondary:hover {
+  box-shadow: 0 15px 30px rgba(0, 240, 255, 0.4);
+}
+
+.liquid-button:hover::before {
+  transform: translateY(0);
+}
+
+.liquid-button:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.liquid-button span {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   NAVIGATION & HEADER BAR
+   ========================================================================== */
+
+.liquid-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(13, 17, 39, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.liquid-brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #ff007f, #7f00ff, #00f0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.liquid-brand:hover {
+  transform: scale(1.02);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   TABLES & DATA GRAPHICS
+   ========================================================================== */
+
+.liquid-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.liquid-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.liquid-table th {
+  padding: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.06);
+}
+
+.liquid-table td {
+  padding: 16px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+}
+
+.liquid-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Badges showing status */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-present {
+  background: rgba(0, 255, 170, 0.1);
+  color: var(--neon-green);
+  border: 1px solid rgba(0, 255, 170, 0.2);
+}
+
+.badge-absent {
+  background: rgba(255, 51, 102, 0.1);
+  color: var(--neon-red);
+  border: 1px solid rgba(255, 51, 102, 0.2);
+}
+
+.badge-leave {
+  background: rgba(255, 183, 0, 0.1);
+  color: #ffb700;
+  border: 1px solid rgba(255, 183, 0, 0.2);
+}
+
+.badge-paid {
+  background: rgba(0, 255, 170, 0.12);
+  color: var(--neon-green);
+  border: 1px solid rgba(0, 255, 170, 0.3);
+}
+
+.badge-unpaid {
+  background: rgba(255, 51, 102, 0.12);
+  color: var(--neon-red);
+  border: 1px solid rgba(255, 51, 102, 0.3);
+}
+
+/* ==========================================================================
+   PORTAL LAYOUTS & INTERACTIVE TABS
+   ========================================================================== */
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 30px;
+  width: 90%;
+  max-width: 1400px;
+  margin: 40px auto;
+}
+
+.dashboard-nav {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard-content {
+  grid-column: span 9;
+}
+
+.dash-tab-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: left;
+}
+
+.dash-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dash-tab-btn.active {
+  background: linear-gradient(90deg, rgba(255, 0, 127, 0.12), rgba(127, 0, 255, 0.12));
+  border-color: rgba(255, 0, 127, 0.3);
+  color: var(--neon-magenta);
+  box-shadow: inset 0 0 15px rgba(255, 0, 127, 0.08);
+}
+
+/* ==========================================================================
+   CREDIT CARD SIMULATOR (USER PORTAL INVOICING)
+   ========================================================================== */
+
+.virtual-card-wrapper {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 380px;
+  height: 220px;
+  margin: 0 auto 30px auto;
+}
+
+.virtual-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.virtual-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-front {
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.85) 0%, rgba(127, 0, 255, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card-back {
+  background: linear-gradient(135deg, rgba(127, 0, 255, 0.85) 0%, rgba(0, 240, 255, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   NOTIFICATIONS / GLOWING TOASTS
+   ========================================================================== */
+
+.liquid-toast-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+}
+
+.liquid-toast {
+  background: rgba(13, 17, 39, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  padding: 16px 20px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: slide-in-toast 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.3s;
+}
+
+.liquid-toast-success {
+  border-color: rgba(0, 255, 170, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 255, 170, 0.15);
+}
+
+.liquid-toast-error {
+  border-color: rgba(255, 51, 102, 0.3);
+  box-shadow: 0 10px 30px rgba(255, 51, 102, 0.15);
+}
+
+@keyframes slide-in-toast {
+  from {
+    transform: translateX(120%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive queries */
+@media (max-width: 992px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-nav {
+    grid-column: span 12;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .dash-tab-btn {
+    white-space: nowrap;
+    width: auto;
+  }
+  .dashboard-content {
+    grid-column: span 12;
+  }
+}
